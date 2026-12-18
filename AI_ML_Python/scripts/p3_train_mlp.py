@@ -47,6 +47,10 @@ def main():
     X_val = np.load(DATA_DIR / "X_val.npy")
     y_val = np.load(DATA_DIR / "y_val.npy")
 
+    # Get num_classes from y_train
+    num_classes = len(np.unique(y_train))
+    print(f"Number of classes: {num_classes}")
+
     train_dataset = TensorDataset(
         torch.tensor(X_train, dtype=torch.float32),
         torch.tensor(y_train, dtype=torch.long)
@@ -64,7 +68,7 @@ def main():
     )
 
     # Create MLP model
-    model = ActionMLP().to(device)
+    model = ActionMLP(num_classes=num_classes).to(device)
 
     criterion = nn.CrossEntropyLoss()
     optimizer = torch.optim.Adam(

@@ -71,8 +71,10 @@ def split_video_paths(paths, rng):
 def build_dataset():
     rng = np.random.default_rng(SEED)
 
+    # raw_keypoints/test holds held-out clips and must not become a class.
     class_dirs = sorted(
-        p for p in INPUT_DIR.iterdir() if p.is_dir()
+        p for p in INPUT_DIR.iterdir()
+        if p.is_dir() and p.name != "test"
     )
 
     if not class_dirs:

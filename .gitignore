@@ -120,3 +120,10 @@ data/raw/
 data/processed/
 data/dataset/
 results/
+
+# The repo keeps keypoints, the built dataset, and the trained model.
+# Raw videos stay ignored by *.mp4.
+!AI_ML_Python/data/raw_keypoints/**/*.npz
+!AI_ML_Python/data/dataset/
+!AI_ML_Python/data/dataset/**
+!AI_ML_Python/checkpoints/*.pth
